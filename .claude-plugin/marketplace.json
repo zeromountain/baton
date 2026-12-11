@@ -1,0 +1,11 @@
+{
+  "name": "baton",
+  "owner": { "name": "zeromountain" },
+  "plugins": [
+    {
+      "name": "baton",
+      "source": "./",
+      "description": "Claude Code가 지휘하고 Codex와 agy가 핸드오프 문서 한 장으로 작업을 이어받는다"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+#!/bin/sh
+# baton 진입점. Claude Code의 비대화형 셸에는 fnm/nvm의 node가 PATH에 없을 수 있어 직접 찾는다.
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+
+find_node() {
+  if command -v node >/dev/null 2>&1; then command -v node; return; fi
+  for c in \
+    "${FNM_DIR:-$HOME/.local/share/fnm}/aliases/default/bin/node" \
+    /opt/homebrew/bin/node \
+    /usr/local/bin/node \
+    "$HOME/.volta/bin/node"; do
+    if [ -x "$c" ]; then echo "$c"; return; fi
+  done
+  for c in "$HOME"/.nvm/versions/node/*/bin/node; do
+    [ -x "$c" ] && last="$c"
+  done
+  [ -n "$last" ] && echo "$last"
+}
+
+NODE=$(find_node)
+if [ -z "$NODE" ]; then
+  echo "baton: node를 찾지 못했습니다. Node 18 이상을 설치하세요 (예: fnm install --lts)." >&2
+  exit 127
+fi
+PATH="$(dirname "$NODE"):$PATH"
+export PATH
+exec "$NODE" "$ROOT/scripts/baton.mjs" "$@"

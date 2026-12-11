@@ -1,0 +1,17 @@
+#!/bin/sh
+# 테스트용 가짜 agy.
+if [ "$1" = "--version" ]; then echo "agy fake"; exit 0; fi
+[ -n "$FAKE_ARGS_LOG" ] && printf '%s\n' "$*" >> "$FAKE_ARGS_LOG"
+case "${FAKE_MODE:-ok}" in
+  ok)
+    printf '\n### 2 · agy · 2026-12-11 01:00\n한 일: 검토\n근거: `src/form.ts:42`\nNEXT: none — 문제 없음\n' >> "$BATON_DOC"
+    printf '%s\n' '{"conversation_id":"conv-9","status":"SUCCESS","response":"검토 완료\n"}'
+    ;;
+  denied)
+    printf '%s\n' '{"conversation_id":"conv-9","status":"SUCCESS","response":"","denied_actions":[{"action":"command","display_name":"Bash"}]}'
+    ;;
+  noformat)
+    echo "agy가 표준 출력으로만 답함"
+    ;;
+esac
+exit 0

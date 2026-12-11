@@ -1,0 +1,13 @@
+{
+  "maxHops": 3,
+  "timeoutMinutes": 15,
+  "roles": {
+    "claude": "계획, 작업 분해, 통합, 최종 판단",
+    "codex": "구현, 테스트 작성, 코드 리뷰",
+    "agy": "넓은 범위의 코드 읽기와 조사, 두 번째 의견"
+  },
+  "workers": {
+    "codex": { "extraArgs": [] },
+    "agy": { "extraArgs": [], "allowCommands": false, "pty": false }
+  }
+}
